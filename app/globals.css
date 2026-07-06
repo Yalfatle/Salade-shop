@@ -1,3 +1,7 @@
+/* ============================================================
+   Salade Shop - complete stylesheet (v3.3, rebuilt whole)
+   ============================================================ */
+
 /* ---------- Tokens: fresh, not fluorescent ---------- */
 :root {
   --paper: #f2f5ee;        /* pale lettuce-tinted off-white */
@@ -45,7 +49,7 @@ h1, h2, h3 {
   * { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Shell ---------- */
+/* ---------- Header ---------- */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -59,6 +63,8 @@ h1, h2, h3 {
   z-index: 10;
 }
 
+.header-left { display: flex; align-items: center; gap: 0.8rem; }
+
 .brand {
   font-family: var(--font-display);
   font-weight: 700;
@@ -71,66 +77,7 @@ h1, h2, h3 {
 .site-header nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .nav-link { font-weight: 500; }
 
-.shell {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  max-width: 1360px;
-  margin: 0 auto;
-}
-
-main { padding: 2rem 1.5rem 4rem; min-width: 0; }
-
-/* ---------- Sidebar ---------- */
-.sidebar {
-  border-right: 1px solid var(--line);
-  padding: 1.5rem 1rem;
-  position: sticky;
-  top: 61px;
-  align-self: start;
-  max-height: calc(100vh - 61px);
-  overflow-y: auto;
-}
-.side-head {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin: 1.25rem 0 0.4rem;
-}
-.side-head:first-child { margin-top: 0; }
-.side-link {
-  display: block;
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
-  color: var(--ink);
-  font-size: 0.92rem;
-}
-.side-link:hover { background: var(--tag-bg); text-decoration: none; }
-.side-sale { color: var(--sale); font-weight: 600; }
-
-@media (max-width: 900px) {
-  .shell { display: block; }
-  .sidebar {
-    position: static;
-    max-height: none;
-    display: flex;
-    gap: 0.4rem;
-    overflow-x: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    padding: 0.75rem 1rem;
-    background: var(--card);
-  }
-  .side-head { display: none; }
-  .side-link {
-    white-space: nowrap;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.25rem 0.8rem;
-    flex: 0 0 auto;
-  }
-}
+main { max-width: 1140px; margin: 0 auto; padding: 2rem 1.5rem 4rem; min-width: 0; }
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -139,6 +86,76 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
   font-size: 0.85rem;
   text-align: center;
 }
+
+/* ---------- Menu button & slide-in drawer ---------- */
+.menu-btn {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+.menu-btn:hover { background: var(--tag-bg); }
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 42, 33, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  z-index: 40;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 290px;
+  max-width: 85vw;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  transform: translateX(-105%);
+  transition: transform 240ms ease;
+  z-index: 50;
+  padding: 1.1rem 1rem 2rem;
+  overflow-y: auto;
+}
+.drawer.open { transform: translateX(0); box-shadow: 12px 0 32px rgba(29, 42, 33, 0.15); }
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.drawer-title span { color: var(--accent); }
+
+.side-head {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 1.1rem 0 0.35rem;
+}
+.side-link {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+.side-link:hover { background: var(--tag-bg); text-decoration: none; }
+.side-sale { color: var(--sale); font-weight: 600; }
 
 /* ---------- Hero & sections ---------- */
 .hero { padding: 1rem 0 2rem; max-width: 680px; }
@@ -153,6 +170,8 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
 }
 .section-title h2 { margin: 0; font-size: 1.4rem; }
 .section-title small { color: var(--muted); }
+
+.crumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
 
 /* ---------- Grids & cards ---------- */
 .grid {
@@ -188,8 +207,25 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
   display: block;
 }
 
+/* ---------- Asymmetric market grid ---------- */
+.market {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  grid-auto-flow: dense;
+  gap: 1rem;
+}
+.card-sale-big {
+  grid-column: span 2;
+  grid-row: span 2;
+  border: 2px solid var(--sale);
+  background: linear-gradient(160deg, var(--card) 55%, var(--sale-bg) 100%);
+}
+.card-sale-big .sale-word { font-size: 1.6rem; }
+.card-sale-big h3 { font-size: 1.3rem; }
+
 /* ---------- Prices & sales ---------- */
 .price { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.price-big { font-size: 1.7rem; }
 .price-row { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
 .price-old { color: var(--muted); text-decoration: line-through; font-size: 0.92rem; }
 .price-sale { color: var(--sale); }
@@ -206,6 +242,15 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   transform: rotate(3deg);
+  z-index: 1;
+}
+
+.sale-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--sale);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
 }
 
 .countdown {
@@ -223,6 +268,44 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
   width: fit-content;
 }
 
+/* ---------- Sale banner (rotating) ---------- */
+.sale-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.5rem;
+  background: var(--sale-bg);
+  border: 2px dashed var(--sale);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1.5rem 0 0.5rem;
+  align-items: center;
+}
+@media (max-width: 680px) { .sale-banner { grid-template-columns: 1fr; } }
+
+.sale-banner-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 5px);
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: block;
+}
+.sale-banner-body h2 { margin: 0.25rem 0; font-size: 1.5rem; }
+.sale-banner-body h2 a { color: var(--ink); }
+.sale-banner-store { color: var(--muted); margin: 0 0 0.5rem; font-size: 0.9rem; }
+
+.banner-dots { display: flex; gap: 0.45rem; margin-top: 1rem; }
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--sale);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.dot.active { background: var(--sale); }
+
 /* ---------- Tags ---------- */
 .tag {
   display: inline-block;
@@ -239,6 +322,18 @@ main { padding: 2rem 1.5rem 4rem; min-width: 0; }
 a.tag:hover { text-decoration: none; background: var(--accent); color: var(--accent-ink); }
 .tag.active { background: var(--accent); color: var(--accent-ink); border-style: solid; }
 .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+
+/* ---------- Stock badges ---------- */
+.stock-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+}
+.stock-badge.low { background: #fff3d6; color: #8a5a00; border: 1px solid #e2a63d; }
+.stock-badge.out { background: #ececec; color: #666; border: 1px solid #bbb; }
 
 /* ---------- Buttons & forms ---------- */
 .btn {
@@ -321,90 +416,47 @@ a.tag:hover { text-decoration: none; background: var(--accent); color: var(--acc
   background: var(--card);
 }
 
-.crumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-
 .stars { color: var(--star); letter-spacing: 2px; font-size: 1rem; }
-.review {
-  border-top: 1px solid var(--line);
-  padding: 1rem 0;
-}
+.review { border-top: 1px solid var(--line); padding: 1rem 0; }
 .review-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
 .review-head strong { font-size: 0.95rem; }
 .review-head time { color: var(--muted); font-size: 0.8rem; }
 .review p { margin: 0; font-size: 0.95rem; }
 
+/* ================= Mobile polish ================= */
+@media (max-width: 640px) {
+  main { padding: 1.25rem 0.9rem 3rem; }
+  .site-header { padding: 0.7rem 0.9rem; }
+  .brand { font-size: 1.15rem; }
+  .site-header nav { gap: 0.7rem; font-size: 0.9rem; }
+  .hero { padding: 0.5rem 0 1.25rem; }
+  .panel { padding: 1.1rem; }
 
-/* ---------- Sale banner (rotating) ---------- */
-.sale-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 1.5rem;
-  background: var(--sale-bg);
-  border: 2px dashed var(--sale);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin: 1.5rem 0 0.5rem;
-  align-items: center;
-}
-@media (max-width: 680px) { .sale-banner { grid-template-columns: 1fr; } }
+  /* Market: strict 2 columns; big SALE tiles go full-width */
+  .market { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .card-sale-big { grid-column: 1 / -1; grid-row: auto; }
+  .card-sale-big .product-img { aspect-ratio: 16 / 9; }
 
-.sale-banner-img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: calc(var(--radius) - 5px);
-  border: 1px solid var(--line);
-  background: var(--card);
-  display: block;
-}
-.sale-banner-body h2 { margin: 0.25rem 0; font-size: 1.5rem; }
-.sale-banner-body h2 a { color: var(--ink); }
-.sale-banner-store { color: var(--muted); margin: 0 0 0.5rem; font-size: 0.9rem; }
+  .grid, .grid.dense { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .card { padding: 0.8rem; }
+  .card h3 { font-size: 0.98rem; }
+  .card p { font-size: 0.82rem; }
+  .price { font-size: 1rem; }
+  .price-big { font-size: 1.4rem; }
 
-.sale-word {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--sale);
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  .sale-banner { padding: 0.9rem; gap: 0.9rem; margin-top: 1rem; }
+  .sale-banner-img { aspect-ratio: 16 / 9; }
+  .sale-banner-body h2 { font-size: 1.2rem; }
+
+  .product-layout { gap: 1.25rem; }
+  .admin-list li { flex-wrap: wrap; }
+
+  .btn { padding: 0.65rem 1.3rem; }
+  .dot { width: 14px; height: 14px; }
 }
 
-.banner-dots { display: flex; gap: 0.45rem; margin-top: 1rem; }
-.dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  border: 1px solid var(--sale);
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
+@media (max-width: 380px) {
+  .grid.dense { grid-template-columns: 1fr; }
 }
-.dot.active { background: var(--sale); }
 
-/* ---------- Asymmetric market grid ---------- */
-.market {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  grid-auto-flow: dense;
-  gap: 1rem;
-}
-.card-sale-big {
-  grid-column: span 2;
-  grid-row: span 2;
-  border: 2px solid var(--sale);
-  background: linear-gradient(160deg, var(--card) 55%, var(--sale-bg) 100%);
-}
-.card-sale-big .sale-word { font-size: 1.6rem; }
-.card-sale-big h3 { font-size: 1.3rem; }
-.price-big { font-size: 1.7rem; }
-
-/* ---------- Stock badges ---------- */
-.stock-badge {
-  display: inline-block;
-  width: fit-content;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.12rem 0.6rem;
-  border-radius: 999px;
-}
-.stock-badge.low { background: #fff3d6; color: #8a5a00; border: 1px solid #e2a63d; }
-.stock-badge.out { background: #ececec; color: #666; border: 1px solid #bbb; }
+.sale-banner-img-wrap { display: block; }

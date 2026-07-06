@@ -15,13 +15,21 @@ function remaining(endsAt) {
 }
 
 export default function SaleCountdown({ endsAt }) {
-  const [left, setLeft] = useState(() => remaining(endsAt));
+  // null on the server AND on the very first client render -> both sides
+  // agree on the HTML, React stays calm. Ticking starts after hydration.
+  const [left, setLeft] = useState(null);
 
   useEffect(() => {
-    const t = setInterval(() => setLeft(remaining(endsAt)), 1000);
+    const tick = () => setLeft(remaining(endsAt) ?? "over");
+    tick();
+    const t = setInterval(tick, 1000);
     return () => clearInterval(t);
   }, [endsAt]);
 
-  if (!left) return null; // sale over -> countdown disappears, honestly
+  if (left === "over") return null; // sale ended -> vanishes, honestly
+  if (left === null) {
+    // Server-rendered placeholder: stable text, no seconds, no mismatch.
+    return <span className="countdown">⏳ Limited-time sale</span>;
+  }
   return <span className="countdown">⏳ Sale ends in {left}</span>;
 }

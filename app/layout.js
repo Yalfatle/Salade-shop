@@ -30,7 +30,10 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <header className="site-header">
-          <Link href="/" className="brand">Salade<span>Shop</span> 🥗</Link>
+          <div className="header-left">
+            <Sidebar />
+            <Link href="/" className="brand">Salade<span>Shop</span> 🥗</Link>
+          </div>
           <nav>
             {isAdmin(user) && <Link href="/admin" className="nav-link">Admin</Link>}
             {user ? (
@@ -40,10 +43,7 @@ export default async function RootLayout({ children }) {
             )}
           </nav>
         </header>
-        <div className="shell">
-          <Sidebar />
-          <main>{children}</main>
-        </div>
+        <main>{children}</main>
         <footer className="site-footer">
           Salade Shop — demo data included, real lettuce sold separately
         </footer>
